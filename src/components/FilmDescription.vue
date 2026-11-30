@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { formatDuree } from '../utils/formatDuree.js'
+import { useSelectionStore } from '../stores/selection.js'
 
 const props = defineProps({
   film: {
@@ -9,7 +10,18 @@ const props = defineProps({
   },
 })
 
+const selection = useSelectionStore()
+
 const dureeFormatee = computed(() => formatDuree(props.film.duree))
+const estSelectionne = computed(() => selection.estSelectionne(props.film.id))
+
+function basculerSelection() {
+  if (estSelectionne.value) {
+    selection.retirerFilm(props.film.id)
+  } else {
+    selection.ajouterFilm(props.film)
+  }
+}
 </script>
 
 <template>
@@ -31,6 +43,15 @@ const dureeFormatee = computed(() => formatDuree(props.film.duree))
 
       <p class="film-detail__description">{{ film.description }}</p>
 
+      <button
+        type="button"
+        class="btn bouton-selection"
+        :class="estSelectionne ? 'btn-outline' : 'btn-primary'"
+        @click="basculerSelection"
+      >
+        {{ estSelectionne ? 'Retirer de ma sélection' : 'Ajouter à ma sélection' }}
+      </button>
+
       <section>
         <h3 class="titre-section">Séances</h3>
         <ul class="seances">
@@ -45,6 +66,11 @@ const dureeFormatee = computed(() => formatDuree(props.film.duree))
 </template>
 
 <style scoped>
+/* Sans ça, le bouton prendrait toute la largeur de la colonne (flex) */
+.bouton-selection {
+  align-self: flex-start;
+}
+
 .titre-section {
   margin-bottom: 0.6rem;
 }
