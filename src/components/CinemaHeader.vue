@@ -4,7 +4,8 @@
     </header>
 </template>
 
-<script>
-const { nomCinema } = "La Praille";
-const { titre } = "Maximilien Junod";
+<script setup>
+import { ref } from 'vue';
+const nomCinema = ref("La Praille");
+const titre = ref("Maximilien Junod");
 </script>
