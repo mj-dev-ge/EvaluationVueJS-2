@@ -1,11 +1,21 @@
-<template>
-    <header>
-        <h1>Bienvenue au cinéma {{ nomCinema }} - {{ titre }}</h1>
-    </header>
-</template>
-
 <script setup>
-import { ref } from 'vue';
-const nomCinema = ref("La Praille");
-const titre = ref("Maximilien Junod");
+import { ref } from 'vue'
+
+const nomCinema = ref('La Praille')
+const titre = ref('Maximilien Junod')
 </script>
+
+<template>
+  <header class="cinema-header">
+    <div class="container cinema-header__inner">
+      <h1 class="cinema-header__title">
+        Cinéma {{ nomCinema }} <span>{{ titre }}</span>
+      </h1>
+
+      <nav class="nav">
+        <RouterLink :to="{ name: 'accueil' }">Accueil</RouterLink>
+        <RouterLink :to="{ name: 'access' }">Accès au cinéma</RouterLink>
+      </nav>
+    </div>
+  </header>
+</template>
