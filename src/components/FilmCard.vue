@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { formatDuree } from '../utils/formatDuree.js'
 
 const props = defineProps({
   film: {
@@ -8,12 +9,7 @@ const props = defineProps({
   },
 })
 
-// 94 minutes -> "1h34"
-const dureeFormatee = computed(() => {
-  const heures = Math.floor(props.film.duree / 60)
-  const minutes = String(props.film.duree % 60).padStart(2, '0')
-  return `${heures}h${minutes}`
-})
+const dureeFormatee = computed(() => formatDuree(props.film.duree))
 </script>
 
 <template>

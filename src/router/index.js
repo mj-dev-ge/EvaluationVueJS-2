@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import AccessView from '../views/AccessView.vue'
+import FilmView from '../views/FilmView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -16,7 +17,14 @@ const router = createRouter({
       component: AccessView,
     },
     {
-      // Toute URL inconnue renvoie vers l'accueil
+      path: '/films/:id',
+      name: 'film-description',
+      component: FilmView,
+      // Le paramètre :id est passé en prop au composant FilmView
+      props: true,
+    },
+    {
+      // Toute URL inconnue renvoie vers l'accueil (toujours en dernier)
       path: '/:pathMatch(.*)*',
       redirect: '/',
     },

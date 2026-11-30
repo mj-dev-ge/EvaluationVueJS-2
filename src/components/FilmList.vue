@@ -11,8 +11,7 @@ const props = defineProps({
 
 const recherche = ref('')
 
-// Garde les films dont le titre ou le titre original contient la recherche,
-// sans tenir compte des majuscules / minuscules.
+// Garde les films dont le titre ou le titre original contient la recherche, sans tenir compte des majuscules / minuscules.
 const filmsFiltres = computed(() => {
   const texte = recherche.value.trim().toLowerCase()
 
@@ -46,7 +45,17 @@ const filmsFiltres = computed(() => {
 
   <ul v-else class="film-list">
     <li v-for="film in filmsFiltres" :key="film.id">
-      <FilmCard :film="film" />
+      <RouterLink :to="{ name: 'film-description', params: { id: film.id } }" class="lien-film">
+        <FilmCard :film="film" />
+      </RouterLink>
     </li>
   </ul>
 </template>
+
+<style scoped>
+/* Le lien prend toute la hauteur de la case pour que les cartes restent alignées */
+.lien-film {
+  display: block;
+  height: 100%;
+}
+</style>
