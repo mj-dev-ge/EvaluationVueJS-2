@@ -1,4 +1,6 @@
 <script setup>
+import FilmCard from './FilmCard.vue'
+
 defineProps({
   films: {
     type: Array,
@@ -12,7 +14,7 @@ defineProps({
 
   <ul v-else class="film-list">
     <li v-for="film in films" :key="film.id">
-      {{ film.titre }}
+      <FilmCard :film="film" />
     </li>
   </ul>
 </template>
